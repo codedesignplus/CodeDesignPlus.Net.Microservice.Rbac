@@ -25,6 +25,7 @@ public class OpenApiContractTest : ServerBase<Program>, IClassFixture<Server<Pro
             x.Add("RabbitMQ:Password", "guest");
             x.Add("ServiceBus:Enable", "false");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
         };
         server.ConfigureServices = services => services.AddSingleton<IPubSub, NoBus>();
     }
