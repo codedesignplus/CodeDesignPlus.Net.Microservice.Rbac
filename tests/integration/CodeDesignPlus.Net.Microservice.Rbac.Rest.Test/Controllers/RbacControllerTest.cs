@@ -29,6 +29,9 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
             x.Add("RabbitMQ:UserName", "guest");
             x.Add("RabbitMQ:Password", "guest");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
+            x.Add("ServiceBus:Enable", "false");
+            x.Add("RabbitMQ:Enable", "true");
         };
     }
 
