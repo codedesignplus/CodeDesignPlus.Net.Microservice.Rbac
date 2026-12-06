@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Rbac.Application.Rbac.DataTransferObjects;
 
@@ -12,6 +13,7 @@ namespace CodeDesignPlus.Net.Microservice.Rbac.Rest.Controllers;
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Configuraciones de RBAC")]
 public class RbacController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
@@ -25,6 +27,7 @@ public class RbacController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of RBAC configurations.</returns>
     [HttpGet]
+    [Description("Consultar las configuraciones de RBAC")]
     [ProducesResponseType<Pagination<RbacDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRbac([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
     {
@@ -43,6 +46,7 @@ public class RbacController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The RBAC configuration.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar una configuración de RBAC por id")]
     [ProducesResponseType<RbacDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRbacById(Guid id, CancellationToken cancellationToken)
     {
@@ -63,6 +67,7 @@ public class RbacController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The configuration was created.</returns>
     [HttpPost]
+    [Description("Crear una configuración de RBAC")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateRbac([FromBody] CreateRbacDto data, CancellationToken cancellationToken)
     {
@@ -84,6 +89,7 @@ public class RbacController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The configuration was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar una configuración de RBAC")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateRbac(Guid id, [FromBody] UpdateRbacDto data, CancellationToken cancellationToken)
     {
@@ -104,6 +110,7 @@ public class RbacController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The configuration was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar una configuración de RBAC")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteRbac(Guid id, CancellationToken cancellationToken)
     {
@@ -123,6 +130,7 @@ public class RbacController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The permission was added.</returns>
     [HttpPost("{id}/permissions")]
+    [Description("Agregar un permiso a una configuración de RBAC")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> AddPermission(Guid id, [FromBody] AddPermissionDto data, CancellationToken cancellationToken)
     {
@@ -141,6 +149,7 @@ public class RbacController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The permission was removed.</returns>
     [HttpDelete("{id}/permissions/{idRbacPermission}")]
+    [Description("Quitar un permiso de una configuración de RBAC")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> RemovePermission(Guid id, Guid idRbacPermission, CancellationToken cancellationToken)
     {
