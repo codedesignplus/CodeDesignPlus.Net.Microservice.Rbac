@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Rbac.Application.Rbac.Commands.DeleteRbac;
 
-public class DeleteRbacCommandHandler(IRbacRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cacheManager) : IRequestHandler<DeleteRbacCommand>
+public class DeleteRbacCommandHandler(IRbacRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cacheManager) : ICommandHandler<DeleteRbacCommand>
 {
-    public async Task Handle(DeleteRbacCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteRbacCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -17,5 +17,7 @@ public class DeleteRbacCommandHandler(IRbacRepository repository, IUserContext u
         await cacheManager.InvalidateAsync(RbacCache.Keys(aggregate));
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

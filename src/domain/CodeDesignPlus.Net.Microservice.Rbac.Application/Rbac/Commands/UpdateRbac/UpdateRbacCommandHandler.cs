@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Rbac.Application.Rbac.Commands.UpdateRbac;
 
-public class UpdateRbacCommandHandler(IRbacRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cacheManager) : IRequestHandler<UpdateRbacCommand>
+public class UpdateRbacCommandHandler(IRbacRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cacheManager) : ICommandHandler<UpdateRbacCommand>
 {
-    public async Task Handle(UpdateRbacCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateRbacCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -31,5 +31,7 @@ public class UpdateRbacCommandHandler(IRbacRepository repository, IUserContext u
         await cacheManager.InvalidateAsync(keysBefore.Concat(RbacCache.Keys(rbac)));
 
         await pubsub.PublishAsync(rbac.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

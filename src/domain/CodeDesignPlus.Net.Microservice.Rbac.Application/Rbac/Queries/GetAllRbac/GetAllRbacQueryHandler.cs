@@ -2,9 +2,9 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 
 namespace CodeDesignPlus.Net.Microservice.Rbac.Application.Rbac.Queries.GetAllRbac;
 
-public class GetAllRbacQueryHandler(IRbacRepository repository, IMapper mapper) : IRequestHandler<GetAllRbacQuery, Pagination<RbacDto>>
+public class GetAllRbacQueryHandler(IRbacRepository repository, IMapper mapper) : IQueryHandler<GetAllRbacQuery, Pagination<RbacDto>>
 {
-    public async Task<Pagination<RbacDto>> Handle(GetAllRbacQuery request, CancellationToken cancellationToken)
+    public async ValueTask<Pagination<RbacDto>> Handle(GetAllRbacQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

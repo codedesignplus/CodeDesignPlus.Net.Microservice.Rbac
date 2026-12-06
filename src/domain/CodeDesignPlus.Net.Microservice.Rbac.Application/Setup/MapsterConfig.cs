@@ -25,7 +25,7 @@ public static class MapsterConfigRbac
                 {
                     Id = p.Id,
                     Role = Role.Create(p.Role.Id, p.Role.Name),
-                    Resource = Resource.Create(p.Id, p.Resource.Module, p.Resource.Service, p.Resource.Controller, p.Resource.Action, p.Resource.Method)
+                    Resource = Resource.Create(p.Resource.Id, p.Resource.Module, p.Resource.Service, p.Resource.Controller, p.Resource.Action, p.Resource.Method)
                 }).ToList(),
                 IsActive = x.IsActive
             });
@@ -37,7 +37,7 @@ public static class MapsterConfigRbac
                 dto.Id,
                 dto.IdRbacPermission,
                 Role.Create(dto.Role.Id, dto.Role.Name),
-                Resource.Create(dto.Id, dto.Resource.Module, dto.Resource.Service, dto.Resource.Controller, dto.Resource.Action, dto.Resource.Method)
+                Resource.Create(dto.Resource.Id, dto.Resource.Module, dto.Resource.Service, dto.Resource.Controller, dto.Resource.Action, dto.Resource.Method)
             ));
 
         //RbacPermissionEntity
@@ -47,7 +47,7 @@ public static class MapsterConfigRbac
             {
                 Id = entity.Id,
                 Role = Role.Create(entity.Role.Id, entity.Role.Name),
-                Resource = Resource.Create(entity.Id, entity.Resource.Module, entity.Resource.Service, entity.Resource.Controller, entity.Resource.Action, entity.Resource.Method)
+                Resource = Resource.Create(entity.Resource.Id, entity.Resource.Module, entity.Resource.Service, entity.Resource.Controller, entity.Resource.Action, entity.Resource.Method)
             });
 
         // MapWith y no ConstructUsing: con ConstructUsing, Mapster sigue mapeando por nombre despues de construir y

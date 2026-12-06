@@ -77,8 +77,8 @@ public class CreateRbacDraftTest
     [Fact]
     public async Task UnaActivaConOtraActivaSigueRechazandose()
     {
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() =>
-            handler.Handle(new CreateRbacCommand(Guid.NewGuid(), "Otra", "Prueba", true, OnePermission()), CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () =>
+            await handler.Handle(new CreateRbacCommand(Guid.NewGuid(), "Otra", "Prueba", true, OnePermission()), CancellationToken.None));
 
         Assert.Equal(Errors.RbacActive.GetCode(), exception.Code);
     }

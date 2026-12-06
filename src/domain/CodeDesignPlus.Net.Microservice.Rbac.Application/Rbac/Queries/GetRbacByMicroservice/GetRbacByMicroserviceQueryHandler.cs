@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Rbac.Application.Rbac.Queries.GetRbacByMicroservice;
 
-public class GetRbacByMicroserviceQueryHandler(IRbacRepository repository, ICacheManager cacheManager, IMapper mapper) : IRequestHandler<GetRbacByMicroserviceQuery, List<RbacResourceDto>>
+public class GetRbacByMicroserviceQueryHandler(IRbacRepository repository, ICacheManager cacheManager, IMapper mapper) : IQueryHandler<GetRbacByMicroserviceQuery, List<RbacResourceDto>>
 {
-    public async Task<List<RbacResourceDto>> Handle(GetRbacByMicroserviceQuery request, CancellationToken cancellationToken)
+    public async ValueTask<List<RbacResourceDto>> Handle(GetRbacByMicroserviceQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
