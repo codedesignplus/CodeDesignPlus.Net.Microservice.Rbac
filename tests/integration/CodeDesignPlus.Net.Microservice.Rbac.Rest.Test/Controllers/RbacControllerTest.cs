@@ -1,17 +1,10 @@
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Rbac.Domain.ValueObjects;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Rbac.Rest.Test.Controllers;
 
 public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Program>>
 {
-
-    public readonly static System.Text.Json.JsonSerializerOptions options = new System.Text.Json.JsonSerializerOptions()
-    {
-        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
-    }.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb);
-
     private readonly Guid idRbacPermission = Guid.NewGuid();
     private readonly Role role = Role.Create(Guid.NewGuid(), "Custom Role");
     private readonly Resource resource = Resource.Create(Guid.NewGuid(), "Custom Module", "Custom Service", "Custom Controller", "Custom Action", Domain.Enums.HttpMethodEnum.GET);
@@ -51,7 +44,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var rbac = System.Text.Json.JsonSerializer.Deserialize<Pagination<RbacDto>>(json, options);
+        var rbac = JsonSerializer.Deserialize<Pagination<RbacDto>>(json);
 
         Assert.NotNull(rbac);
         Assert.NotEmpty(rbac.Data);
@@ -70,7 +63,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var rbac = System.Text.Json.JsonSerializer.Deserialize<RbacDto>(json, options);
+        var rbac = JsonSerializer.Deserialize<RbacDto>(json);
 
         Assert.NotNull(rbac);
         Assert.Equal(rbacCreated.Id, rbac.Id);
@@ -89,7 +82,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
             RbacPermissions = rbacPermissions
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -131,7 +124,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
             RbacPermissions = rbacPermissions,
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -172,7 +165,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
             Role = Role.Create(Guid.NewGuid(), "Role Test")
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(permission, options);
+        var json = JsonSerializer.Serialize(permission);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -208,7 +201,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
             Role = Role.Create(Guid.NewGuid(), "Role Test")
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(permission, options);
+        var json = JsonSerializer.Serialize(permission);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -237,7 +230,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
             RbacPermissions = rbacPermissions,
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -260,7 +253,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
             RbacPermissions = rbac.RbacPermissions,
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -273,7 +266,7 @@ public class RbacControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
 
         var json = await response.Content.ReadAsStringAsync();
 
-        return System.Text.Json.JsonSerializer.Deserialize<RbacDto>(json, options)!;
+        return JsonSerializer.Deserialize<RbacDto>(json)!;
     }
 
     private async Task<HttpResponseMessage> RequestAsync(string uri, HttpContent? content, HttpMethod method)

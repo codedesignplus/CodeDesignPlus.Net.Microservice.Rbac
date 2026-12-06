@@ -1,6 +1,6 @@
 namespace CodeDesignPlus.Net.Microservice.Rbac.Application.Rbac.Queries.GetRbacByMicroservice;
 
-public record GetRbacByMicroserviceQuery(string Microservice) : IRequest<List<RbacResourceDto>>;
+public record GetRbacByMicroserviceQuery(string Microservice) : IQuery<List<RbacResourceDto>>;
 
 public class Validator : AbstractValidator<GetRbacByMicroserviceQuery>
 {

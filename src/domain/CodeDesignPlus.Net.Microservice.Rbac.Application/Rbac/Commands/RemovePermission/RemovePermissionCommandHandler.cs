@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Rbac.Application.Rbac.Commands.RemovePermission;
 
-public class RemovePermissionCommandHandler(IRbacRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cacheManager) : IRequestHandler<RemovePermissionCommand>
+public class RemovePermissionCommandHandler(IRbacRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cacheManager) : ICommandHandler<RemovePermissionCommand>
 {
-    public async Task Handle(RemovePermissionCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(RemovePermissionCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -19,6 +19,8 @@ public class RemovePermissionCommandHandler(IRbacRepository repository, IUserCon
 
         await cacheManager.InvalidateAsync(keysBefore);
 
-        await pubsub.PublishAsync(rbac.GetAndClearEvents(), cancellationToken);  
+        await pubsub.PublishAsync(rbac.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

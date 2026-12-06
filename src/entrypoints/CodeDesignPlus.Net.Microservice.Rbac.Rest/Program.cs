@@ -4,15 +4,14 @@ using CodeDesignPlus.Net.gRpc.Clients.Extensions;
 using CodeDesignPlus.Net.Microservice.Commons.Application;
 using CodeDesignPlus.Net.Microservice.Commons.EntryPoints.Rest.Middlewares;
 using CodeDesignPlus.Net.Microservice.Commons.EntryPoints.Rest.Resources;
-using CodeDesignPlus.Net.Microservice.Commons.EntryPoints.Rest.Swagger;
+using CodeDesignPlus.Net.Microservice.Commons.EntryPoints.Rest.OpenApi;
 using CodeDesignPlus.Net.Microservice.Commons.FluentValidation;
 using CodeDesignPlus.Net.Microservice.Commons.HealthChecks;
-using CodeDesignPlus.Net.Microservice.Commons.MediatR;
+using CodeDesignPlus.Net.Microservice.Commons.Mediation;
 using CodeDesignPlus.Net.Redis.Cache.Extensions;
 using CodeDesignPlus.Net.Vault.Extensions;
 using NodaTime;
 using NodaTime.Serialization.JsonNet;
-using NodaTime.Serialization.SystemTextJson;
 
 var builder = WebApplication.CreateSlimBuilder(args);
 
@@ -42,9 +41,14 @@ builder.Services.AddRabbitMQ<CodeDesignPlus.Net.Microservice.Rbac.Domain.Startup
 builder.Services.AddServiceBus<CodeDesignPlus.Net.Microservice.Rbac.Domain.Startup>(builder.Configuration);
 builder.Services.AddMapster();
 builder.Services.AddFluentValidation<CodeDesignPlus.Net.Microservice.Rbac.Application.Startup>();
-builder.Services.AddMediatR<CodeDesignPlus.Net.Microservice.Rbac.Application.Startup>();
+builder.Services.AddMediator(options =>
+{
+    options.ServiceLifetime = ServiceLifetime.Scoped;
+    options.Assemblies = [typeof(CodeDesignPlus.Net.Microservice.Rbac.Application.Startup)];
+});
+builder.Services.AddMediatorPipelines();
 builder.Services.AddSecurity(builder.Configuration);
-builder.Services.AddCoreSwagger<Program>(builder.Configuration);
+builder.Services.AddCoreOpenApi<Program>(builder.Configuration);
 builder.Services.AddCache(builder.Configuration);
 builder.Services.AddResources<Program>(builder.Configuration);
 builder.Services.AddHealthChecksServices();
@@ -70,7 +74,7 @@ app.UseHealthChecks();
 app.UseCodeErrors();
 app.UseCodeErrorsValidation();
 
-app.UseCoreSwagger();
+app.UseCoreOpenApi();
 
 app.UseHttpsRedirection();
 
