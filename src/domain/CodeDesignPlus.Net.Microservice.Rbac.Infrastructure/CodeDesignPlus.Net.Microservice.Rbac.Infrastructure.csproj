@@ -11,6 +11,6 @@
     <EmbeddedResource Include="Resources\errors.*.json" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CodeDesignPlus.Net.Exceptions" Version="11.0.0-beta.14589" />
+    <PackageReference Include="CodeDesignPlus.Net.Exceptions" Version="11.0.0-beta.14596" />
   </ItemGroup>
 </Project>
